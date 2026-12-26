@@ -1,151 +1,66 @@
-# Biomedical data directory — HCE-F v1.0.0
+# PathMNIST — HCE-F biomedical data
 
-This directory supports the independent biomedical classification experiments reported in **HCEF-Biomedical-Structured-Learning**. It contains data provenance, executable acquisition and integrity checks, and verified reference metadata. It does not redistribute the original medical images or make new patient-level validation claims.
+## Dataset and source
 
-See the repository's [DATA_AVAILABILITY.md](../DATA_AVAILABILITY.md) and [REPRODUCIBILITY.md](../REPRODUCIBILITY.md) for the complete scientific and archival procedures.
+- **Modality:** RGB colorectal histopathology
+- **Task:** Nine tissue categories
+- **Image dimensions:** 64 × 64; 3 channel(s)
+- **Source:** NCT-CRC-HE-100K and associated validation cohort
+- **Distribution:** [MedMNIST+ v3.0](https://doi.org/10.5281/zenodo.10519652)
+- **Selected MedMNIST+ subset license:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-## 1. Contents
+Download [pathmnist_64.npz](https://zenodo.org/records/10519652/files/pathmnist_64.npz?download=1) from the official record and retain it at `data/pathmnist/pathmnist_64.npz`. Alternatively, copy the already verified archive from your original experiment directory using `data/prepare_datasets.py --copy-from`.
 
-```text
-data/
-├── README.md
-├── dataset_inventory.json
-├── DATASET_MANIFEST.sha256
-├── class_distributions.csv
-├── training_normalization_reference.json
-├── prepare_datasets.py
-├── PACKAGE.sha256
-├── pathmnist/
-│   └── README.md
-├── organamnist/
-│   └── README.md
-└── pneumoniamnist/
-    └── README.md
-```
+The raw images are not stored in this GitHub directory. Do not resize, recompress, rename, re-split or edit the original archive.
 
-| File | Purpose |
+## Data integrity
+
+| Check | Expected value |
 | --- | --- |
-| `dataset_inventory.json` | Machine-readable version, DOI, archive URLs, original and corrected counts, checksums, normalization, audit scope and original paths |
-| `DATASET_MANIFEST.sha256` | Expected SHA-256 of the three external official NPZ archives; paths relative to repository root |
-| `class_distributions.csv` | Byte-identical reference copy of the archived Phase 09B class-count table (official and exact-deduplicated protocols) |
-| `training_normalization_reference.json` | Byte-identical reference copy of original full-precision training normalization |
-| `prepare_datasets.py` | Standard-library Python 3.10+ utility: verify, download or copy exact archives; optionally verify corrected records |
-| `PACKAGE.sha256` | Checksums of the documentation, code and metadata contained in this data package, excluding itself; paths relative to repository root |
-| Dataset READMEs | Specific download links, checksums, dimensions, corrected splits, source attribution and expected local paths |
+| MD5 (source record) | `55aa9c1e0525abe5a6b9d8343a507616` |
+| SHA-256 (locked HCE-F archive) | `1e7fc200dd5aac79f39f0da26178be801ffac8e6d59c8533e51acebae953745a` |
 
-The expected original images and per-image corrected manifests are **not** included in this documentation package. They remain separate research artifacts.
-
-## 2. Source and experimental membership
-
-All three datasets use the official **MedMNIST+ v3.0, 64 × 64** archives. The official version is available through [Zenodo DOI 10.5281/zenodo.10519652](https://doi.org/10.5281/zenodo.10519652). The datasets are modeled independently.
-
-| Dataset | Channels | Classes | Original images | Corrected train | Corrected validation | Corrected test | Corrected total |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [PathMNIST](pathmnist/README.md) | 3 | 9 | 107,180 | 89,996 | 10,004 | 7,180 | 107,180 |
-| [OrganAMNIST](organamnist/README.md) | 1 | 11 | 58,830 | 34,561 | 6,491 | 17,778 | 58,830 |
-| [PneumoniaMNIST](pneumoniamnist/README.md) | 1 | 2 | 5,856 | 4,682 | 524 | 621 | 5,827 |
-| **Total** | — | — | **171,866** | **129,239** | **17,019** | **25,579** | **171,837** |
-
-The Phase 09B exact-image remediation excluded 29 PneumoniaMNIST records (26 training, three test). No exclusion was necessary for PathMNIST or OrganAMNIST. The near-duplicate screen considered 8,672 candidate pairs; no near-duplicate exclusion was made under the recorded review procedure. The original downloaded NPZ files were not rewritten.
-
-These numbers count images, not unique patients, slides, scans or encounters. This limited image-level screen does not establish absence of all near duplicates or patient-level independence.
-
-## 3. Prepare the original archives
-
-Place this entire `data/` directory in the repository root. All commands below are run **from the repository root** (not from inside `data/`).
-
-### Option A — Reuse your original files
-
-If the original experiments are already available on a local workstation, verify and copy their unchanged source archives. For the original research workstation, the documented directory is:
-
-```powershell
-python data/prepare_datasets.py --copy-from "D:\48\481\New Papers\HCEF\Final_Paper\Biomedical\Experiments"
-```
-
-This expects the original files beneath the old experiment root's `data/` folder and copies only the three exact verified archives. The original files are not modified.
-
-### Option B — Download from the official MedMNIST+ record
+From the repository root, run:
 
 ```bash
-python data/prepare_datasets.py --download
+python data/prepare_datasets.py --dataset pathmnist
 ```
 
-| Dataset | Direct link | Destination |
-| --- | --- | --- |
-| PathMNIST | [pathmnist_64.npz](https://zenodo.org/records/10519652/files/pathmnist_64.npz?download=1) | `data/pathmnist/pathmnist_64.npz` |
-| OrganAMNIST | [organamnist_64.npz](https://zenodo.org/records/10519652/files/organamnist_64.npz?download=1) | `data/organamnist/organamnist_64.npz` |
-| PneumoniaMNIST | [pneumoniamnist_64.npz](https://zenodo.org/records/10519652/files/pneumoniamnist_64.npz?download=1) | `data/pneumoniamnist/pneumoniamnist_64.npz` |
+The archive includes `train_images`, `train_labels`, `val_images`, `val_labels`, `test_images` and `test_labels`. Original class indices are preserved.
 
-The downloader uses the Python standard library, validates both MD5 and SHA-256, and installs only checksum-matching archives. Existing correctly hashed files are skipped; existing mismatched files are rejected instead of overwritten. Failed downloads are removed from the temporary location. Run one acquisition process at a time in the same repository.
+## Official and corrected partitions
 
-Manual browser download to the paths above is also supported. Never replace the required 64 × 64 archives with resized images, another resolution or a re-exported NPZ.
+| Split | Official images | Retained images | Exact exclusions |
+| --- | ---: | ---: | ---: |
+| Training | 89,996 | 89,996 | 0 |
+| Validation | 10,004 | 10,004 | 0 |
+| Test | 7,180 | 7,180 | 0 |
+| **Total** | 107,180 | 107,180 | 0 |
 
-### Option C — Verify existing files without downloading
+The verified Phase 09B procedure screened 8 near-duplicate candidates, with 8 candidate pairs remaining after exact-image removal. No additional near-duplicate exclusion was made under the recorded review protocol. These are image-level counts and do not establish patient-level independence.
 
-```bash
-python data/prepare_datasets.py
-```
+The authoritative retained membership is:
 
-For a single dataset:
+- `outputs/Phase09B/20261217T012006_336726Z/pathmnist_corrected_manifest.csv`
+- SHA-256: `da50cdbc633c3c4c2c7cea5c93cfc985884df9f7c7f19b984b21ebe5fc00b0f2`
 
-```bash
-python data/prepare_datasets.py --dataset pneumoniamnist
-```
+Restore the exact original manifest from the approved evidence package. Do not regenerate random partitions. The class-level counts in [class_distributions.csv](../class_distributions.csv) reproduce the original Phase 09B count record; they do not substitute for the per-image membership CSV.
 
-This default action is read-only. It checks the reference files and exact original data archive digests. It does not by itself verify per-image corrected membership or train a model.
+## Training-only normalization
 
-For users of Git Bash or Linux, an independent raw archive check is:
+The original 8-bit image values are divided by 255, then normalized channel-wise using the full-precision constants calculated on the corrected training subset.
 
-```bash
-sha256sum -c data/DATASET_MANIFEST.sha256
-```
+- Mean: `[0.7405170996854137, 0.5329512983054051, 0.7057961740024428]`
+- Standard deviation: `[0.14041489323219183, 0.19524476629074058, 0.13876110300491504]`
+- Training image count: 89,996
 
-The expected official filenames and original byte-level checksums are also in each dataset README.
+The byte-identical [training_normalization_reference.json](../training_normalization_reference.json) is provided for inspection. The original training code loads the authoritative `outputs/Phase09B/20261217T012006_336726Z/06_training_normalization.json` file. Use the original file at that path during locked replay.
 
-## 4. Restore the original corrected experiment records
+## Attribution
 
-The original study uses a separate retained-image manifest for each dataset. These authoritative per-image records must be restored from the corresponding original experiment evidence or the approved biomedical Zenodo deposit, once published, under:
+- [MedMNIST benchmark article](https://doi.org/10.1038/s41597-022-01721-8)
+- [MedMNIST+ v3.0 source data release](https://doi.org/10.5281/zenodo.10519652)
+- Original source publication or dataset: <https://doi.org/10.5281/zenodo.1214456>
+- Original source publication or dataset: <https://doi.org/10.1371/journal.pmed.1002730>
 
-```text
-outputs/Phase09B/20261217T012006_336726Z/
-├── 03_class_distributions.csv
-├── 05_readiness.csv
-├── 06_training_normalization.json
-├── pathmnist_corrected_manifest.csv
-├── organamnist_corrected_manifest.csv
-└── pneumoniamnist_corrected_manifest.csv
-```
-
-The full Phase 09B evidence also includes the original candidate, exclusion, review-queue and summary files documented in the root data availability statement. This package does not recreate or substitute for them.
-
-After restoration:
-
-```bash
-python data/prepare_datasets.py --check-manifests
-```
-
-The additional check verifies original Phase 09B file hashes, corrected manifest membership counts, index and label ranges, uniqueness of image hashes, and the recorded readiness conditions for the requested dataset(s). It does not rescore candidate pairs, compare source-image pixels or establish patient disjointness.
-
-The original full-precision training normalization and class-count data are included here as **byte-identical reference copies** for convenient inspection. Their SHA-256 values are recorded in the inventory. The actual Phase 12–13 code still requires the original paths under `outputs/Phase09B/`. Do not replace the per-image manifests with these summary tables, or recompute normalization on validation and test data.
-
-## 5. Package integrity and GitHub policy
-
-Verify the package itself independently of the external archives:
-
-```bash
-sha256sum -c data/PACKAGE.sha256
-```
-
-This checksum file covers only the files distributed in this data documentation package. It does not include itself or the external NPZ archives. The root repository's final `MANIFEST.sha256` is a separate release inventory and must be regenerated after all approved materials are assembled.
-
-The root `.gitignore` intentionally excludes raw medical data and large binary arrays while leaving this documentation, helper code and lightweight metadata trackable. Preserve the original data on the research workstation and obtain it from the official source as necessary.
-
-## 6. Attribution and limitations
-
-- Dataset collection: Yang et al. (2024), [MedMNIST+ v3.0, Zenodo](https://doi.org/10.5281/zenodo.10519652).
-- Benchmark publication: Yang et al. (2023), [MedMNIST v2, Scientific Data 10, 41](https://doi.org/10.1038/s41597-022-01721-8).
-- Official project: <https://medmnist.com/>.
-- The selected MedMNIST+ subsets are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite the dataset collection and the original source publications listed in each dataset README.
-- HCE-F's own license applies to eligible project materials; third-party data and their upstream rights are not transferred to the project.
-
-The experiments are independent image-level benchmarks. The package does not create new clinical data, establish a clinical deployment claim, or provide evidence of patient-level external validation. See the root license and data availability statement for complete attribution and restrictions.
+See the [main data README](../README.md) and [project data availability statement](../../DATA_AVAILABILITY.md) for acquisition, licensing and limitations.
