@@ -1,0 +1,36 @@
+{
+  "pathmnist": {
+    "mean": [
+      0.7405170996854137,
+      0.5329512983054051,
+      0.7057961740024428
+    ],
+    "std": [
+      0.14041489323219183,
+      0.19524476629074058,
+      0.13876110300491504
+    ],
+    "train_images": 89996,
+    "warning": "Provisional exact-deduplicated training set; recompute if review changes it."
+  },
+  "organamnist": {
+    "mean": [
+      0.4680533839927762
+    ],
+    "std": [
+      0.285758272314989
+    ],
+    "train_images": 34561,
+    "warning": "Provisional exact-deduplicated training set; recompute if review changes it."
+  },
+  "pneumoniamnist": {
+    "mean": [
+      0.5716129472224534
+    ],
+    "std": [
+      0.17406662026514436
+    ],
+    "train_images": 4682,
+    "warning": "Provisional exact-deduplicated training set; recompute if review changes it."
+  }
+}

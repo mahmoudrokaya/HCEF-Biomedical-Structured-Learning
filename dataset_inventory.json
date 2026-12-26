@@ -1,0 +1,248 @@
+{
+  "project": "HCEF-Biomedical-Structured-Learning",
+  "release": "v1.0.0",
+  "source_dataset": {
+    "name": "MedMNIST+",
+    "version": "3.0",
+    "doi": "10.5281/zenodo.10519652",
+    "record_url": "https://zenodo.org/records/10519652",
+    "project_url": "https://medmnist.com/",
+    "benchmark_article_doi": "10.1038/s41597-022-01721-8",
+    "selected_subset_license": "CC-BY-4.0",
+    "resolution": [
+      64,
+      64
+    ],
+    "source_archives_included_in_package": false
+  },
+  "counts_unit": "images, not unique patients, scans or slides",
+  "phase09b": {
+    "relative_directory": "outputs/Phase09B/20261217T012006_336726Z/",
+    "candidate_screen_total": 8672,
+    "exact_image_exclusions_total": 29,
+    "near_image_exclusions_total": 0,
+    "patient_independence_verified": false,
+    "original_archives_changed": false,
+    "readiness": {
+      "relative_path": "outputs/Phase09B/20261217T012006_336726Z/05_readiness.csv",
+      "sha256": "9c0efc64194a70b0e8456a99e00a0ab244eae09350ef301acd7a482896be48ec"
+    },
+    "training_normalization": {
+      "relative_path": "outputs/Phase09B/20261217T012006_336726Z/06_training_normalization.json",
+      "sha256": "b2d567e1dbc6ecd616b9458dd3af85c311174c600e719ddbbc8b6cc38f73f196",
+      "reference_copy": "data/training_normalization_reference.json"
+    },
+    "class_distributions": {
+      "relative_path": "outputs/Phase09B/20261217T012006_336726Z/03_class_distributions.csv",
+      "sha256": "6f16a15a75a1b9eaeb6dea7cece39abdbaf8120fec0296a2866ad5b95cec0754",
+      "reference_copy": "data/class_distributions.csv"
+    }
+  },
+  "datasets": {
+    "pathmnist": {
+      "name": "PathMNIST",
+      "modality": "RGB colorectal histopathology",
+      "task": "Nine tissue categories",
+      "original_source": "NCT-CRC-HE-100K and associated validation cohort",
+      "source_references": [
+        "https://doi.org/10.5281/zenodo.1214456",
+        "https://doi.org/10.1371/journal.pmed.1002730"
+      ],
+      "published_approximate_archive_size": "1.1 GB",
+      "channels": 3,
+      "classes": 9,
+      "resolution": [
+        64,
+        64
+      ],
+      "archive": {
+        "filename": "pathmnist_64.npz",
+        "relative_path": "data/pathmnist/pathmnist_64.npz",
+        "download_url": "https://zenodo.org/records/10519652/files/pathmnist_64.npz?download=1",
+        "md5": "55aa9c1e0525abe5a6b9d8343a507616",
+        "sha256": "1e7fc200dd5aac79f39f0da26178be801ffac8e6d59c8533e51acebae953745a"
+      },
+      "official_counts": {
+        "train": 89996,
+        "val": 10004,
+        "test": 7180,
+        "total": 107180
+      },
+      "corrected_counts": {
+        "train": 89996,
+        "val": 10004,
+        "test": 7180,
+        "total": 107180
+      },
+      "exact_image_exclusions": {
+        "train": 0,
+        "val": 0,
+        "test": 0,
+        "total": 0
+      },
+      "corrected_manifest": {
+        "relative_path": "outputs/Phase09B/20261217T012006_336726Z/pathmnist_corrected_manifest.csv",
+        "sha256": "da50cdbc633c3c4c2c7cea5c93cfc985884df9f7c7f19b984b21ebe5fc00b0f2"
+      },
+      "training_normalization": {
+        "mean": [
+          0.7405170996854137,
+          0.5329512983054051,
+          0.7057961740024428
+        ],
+        "std": [
+          0.14041489323219183,
+          0.19524476629074058,
+          0.13876110300491504
+        ],
+        "train_images": 89996
+      },
+      "near_duplicate_screen": {
+        "candidates": 8,
+        "retained_candidates": 8,
+        "high": 0,
+        "possible": 0,
+        "low_unconfirmed": 8,
+        "not_adjudicated": 0,
+        "exact_label_conflict_groups": 0,
+        "decision": "CONDITIONAL_IMAGE_BENCHMARK"
+      }
+    },
+    "organamnist": {
+      "name": "OrganAMNIST",
+      "modality": "Grayscale axial computed tomography (CT)",
+      "task": "Eleven anatomical organ classes",
+      "original_source": "LiTS CT volumes and organ-localization annotations",
+      "source_references": [
+        "https://doi.org/10.1016/j.media.2022.102680",
+        "https://doi.org/10.1109/TMI.2019.2894854"
+      ],
+      "published_approximate_archive_size": "200.4 MB",
+      "channels": 1,
+      "classes": 11,
+      "resolution": [
+        64,
+        64
+      ],
+      "archive": {
+        "filename": "organamnist_64.npz",
+        "relative_path": "data/organamnist/organamnist_64.npz",
+        "download_url": "https://zenodo.org/records/10519652/files/organamnist_64.npz?download=1",
+        "md5": "2dcccc29b88e6da5a01161ef20cda288",
+        "sha256": "7c39150fd57085477a9f0b7f1dcec76eae366f578f4e600653ddc15d46aab6e0"
+      },
+      "official_counts": {
+        "train": 34561,
+        "val": 6491,
+        "test": 17778,
+        "total": 58830
+      },
+      "corrected_counts": {
+        "train": 34561,
+        "val": 6491,
+        "test": 17778,
+        "total": 58830
+      },
+      "exact_image_exclusions": {
+        "train": 0,
+        "val": 0,
+        "test": 0,
+        "total": 0
+      },
+      "corrected_manifest": {
+        "relative_path": "outputs/Phase09B/20261217T012006_336726Z/organamnist_corrected_manifest.csv",
+        "sha256": "65b509aeec5db4342d094d88b8bd6b50397f3c592c78e889802478dbdc1af884"
+      },
+      "training_normalization": {
+        "mean": [
+          0.4680533839927762
+        ],
+        "std": [
+          0.285758272314989
+        ],
+        "train_images": 34561
+      },
+      "near_duplicate_screen": {
+        "candidates": 1997,
+        "retained_candidates": 1997,
+        "high": 0,
+        "possible": 0,
+        "low_unconfirmed": 1997,
+        "not_adjudicated": 0,
+        "exact_label_conflict_groups": 0,
+        "decision": "CONDITIONAL_IMAGE_BENCHMARK"
+      }
+    },
+    "pneumoniamnist": {
+      "name": "PneumoniaMNIST",
+      "modality": "Grayscale pediatric chest radiography",
+      "task": "Normal versus pneumonia",
+      "original_source": "Pediatric chest radiograph collection described by Kermany et al.",
+      "source_references": [
+        "https://doi.org/10.1016/j.cell.2018.02.010"
+      ],
+      "published_approximate_archive_size": "20.6 MB",
+      "channels": 1,
+      "classes": 2,
+      "resolution": [
+        64,
+        64
+      ],
+      "archive": {
+        "filename": "pneumoniamnist_64.npz",
+        "relative_path": "data/pneumoniamnist/pneumoniamnist_64.npz",
+        "download_url": "https://zenodo.org/records/10519652/files/pneumoniamnist_64.npz?download=1",
+        "md5": "8f4eceb4ccffa70c672198ea285246c6",
+        "sha256": "97c5a52c65a74f6c5b77a3d8b3bb8aba58276d5a1aaa3b0340d079e54f8e9756"
+      },
+      "official_counts": {
+        "train": 4708,
+        "val": 524,
+        "test": 624,
+        "total": 5856
+      },
+      "corrected_counts": {
+        "train": 4682,
+        "val": 524,
+        "test": 621,
+        "total": 5827
+      },
+      "exact_image_exclusions": {
+        "train": 26,
+        "val": 0,
+        "test": 3,
+        "total": 29
+      },
+      "corrected_manifest": {
+        "relative_path": "outputs/Phase09B/20261217T012006_336726Z/pneumoniamnist_corrected_manifest.csv",
+        "sha256": "2db93b663a6e0cdf35f77971f645779dd71290e03bf866e94c78933902abe21d"
+      },
+      "training_normalization": {
+        "mean": [
+          0.5716129472224534
+        ],
+        "std": [
+          0.17406662026514436
+        ],
+        "train_images": 4682
+      },
+      "near_duplicate_screen": {
+        "candidates": 6667,
+        "retained_candidates": 6563,
+        "high": 0,
+        "possible": 0,
+        "low_unconfirmed": 6563,
+        "not_adjudicated": 0,
+        "exact_label_conflict_groups": 0,
+        "decision": "CONDITIONAL_IMAGE_BENCHMARK"
+      }
+    }
+  },
+  "total_official_image_count": 171866,
+  "total_corrected_image_count": 171837,
+  "notes": [
+    "Original archives and corrected membership CSVs are separate from this documentation package. Restore the official archives and original Phase 09B files at their original paths.",
+    "Class-distribution and normalization reference copies are byte-identical to the available Phase 09B evidence. The training code continues to use the original Phase 09B paths.",
+    "Image-level checks do not establish patient independence."
+  ]
+}
