@@ -1,0 +1,62 @@
+# HCEF-Biomedical-Structured-Learning
+# Biomedical release: v1.0.0
+#
+# Python 3.10 or later is required by the experiment workflow.
+# Use a supported Python version for the selected PyTorch wheels.
+#
+# Recorded original GPU environment:
+#   PyTorch     2.11.0+cu128
+#   torchvision 0.26.0+cu128
+#   NumPy       2.2.6
+#   CUDA build  12.8
+#   GPU         NVIDIA GeForce RTX 5070
+#
+# Before installing this file, install the appropriate PyTorch build.
+# To match the recorded CUDA 12.8 build on a compatible Windows/Linux system:
+#   python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+#
+# Then install the remaining project dependencies:
+#   python -m pip install -r requirements.txt
+#   python -m pip check
+#
+# Official wheel guidance:
+# https://pytorch.org/get-started/previous-versions/
+#
+# The public-version pins below accept the corresponding preinstalled CUDA
+# or CPU local-version builds. For exact GPU replay, verify the +cu128
+# build suffix and CUDA availability after installation. Full Phase 12
+# training requires CUDA; CPU is suitable for the isolated fixture and
+# supported non-training workflows.
+#
+# This is a direct-dependency manifest, not a complete environment lock.
+# Only versions recorded in the original experimental evidence are pinned.
+# Other required packages are left unpinned because the exact original
+# versions were not recorded in the available environment metadata.
+# Before publishing, recover the complete original environment lock using
+# "python -m pip freeze" from the original experimental environment.
+
+# Deep learning and biomedical image classification
+torch==2.11.0
+torchvision==0.26.0
+
+# Numerical computation and array processing
+numpy==2.2.6
+
+# Image loading, image-format handling and leakage-remediation analysis
+Pillow
+
+# Classification metrics, ROC-AUC and average precision
+scikit-learn
+
+# Experimental result processing and publication figure generation
+pandas
+matplotlib
+
+# Optional: historical literature-search and manuscript preparation scripts
+# (not required for the main biomedical Phase 07-13 evaluation).
+# Install these only if the corresponding scripts are included and needed:
+#   python -m pip install requests PyMuPDF python-docx
+#
+# MedMNIST+ source datasets are loaded from verified local NPZ archives;
+# the separate medmnist Python package is not required by the audited code.
+# CUDA drivers and GPU resources are system prerequisites, not pip packages.
