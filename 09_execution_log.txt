@@ -1,0 +1,46 @@
+{'id': 'T01', 'test': 'Compression shape', 'status': 'PASS', 'detail': '(2, 2, 2, 3)'}
+{'id': 'T02', 'test': 'Reconstruction shape', 'status': 'PASS', 'detail': '(2, 3, 4, 5)'}
+{'id': 'T03', 'test': 'Independent Kronecker reference', 'status': 'PASS', 'detail': '2.842170943040401e-14'}
+{'id': 'T04', 'test': 'Zero gate identity', 'status': 'PASS', 'detail': '0.0'}
+{'id': 'T05', 'test': 'Quadratic expansion', 'status': 'PASS', 'detail': '0.0'}
+{'id': 'T06', 'test': 'Unit projection norm', 'status': 'PASS', 'detail': '1.1102230246251565e-16'}
+{'id': 'T07', 'test': 'Stable contrastive loss', 'status': 'PASS', 'detail': '616.2730563497432'}
+{'id': 'T08', 'test': 'Positive mask and no-positive anchors', 'status': 'PASS', 'detail': '0.0'}
+{'id': 'T09', 'test': 'Prototype norms', 'status': 'PASS', 'detail': '2.220446049250313e-16'}
+{'id': 'T10', 'test': 'Prototype membership guard', 'status': 'PASS', 'detail': 'Foreign and duplicate IDs rejected; bank detached'}
+{'id': 'T11', 'test': 'Geometry simplex', 'status': 'PASS', 'detail': '2.220446049250313e-16'}
+{'id': 'T12', 'test': 'JS symmetry', 'status': 'PASS', 'detail': '0.0'}
+{'id': 'T13', 'test': 'JS bounds', 'status': 'PASS', 'detail': '(None, 0.0)'}
+{'id': 'T14', 'test': 'JS identity', 'status': 'PASS', 'detail': '0.0'}
+{'id': 'T15', 'test': 'Weight simplex', 'status': 'PASS', 'detail': '2.220446049250313e-16'}
+{'id': 'T16', 'test': 'Fused simplex', 'status': 'PASS', 'detail': '2.220446049250313e-16'}
+{'id': 'T17', 'test': 'Beta zero equivalence', 'status': 'PASS', 'detail': '0.0'}
+{'id': 'T18', 'test': 'Relative monotonicity', 'status': 'PASS', 'detail': 'criterion satisfied'}
+{'id': 'T19', 'test': 'Bounded geometry influence', 'status': 'PASS', 'detail': '0.282823690242328'}
+{'id': 'T20', 'test': 'NLL convexity', 'status': 'PASS', 'detail': 'criterion satisfied'}
+{'id': 'T21', 'test': 'Brier decomposition', 'status': 'PASS', 'detail': '4.440892098500626e-16'}
+{'id': 'T22', 'test': 'Analytical disagreement derivative', 'status': 'PASS', 'detail': '1.1102230246251565e-16'}
+{'id': 'T23', 'test': 'Full image-to-fusion gradient', 'status': 'PASS', 'detail': '76 parameter tensors with finite nonzero gradients'}
+{'id': 'T24', 'test': 'Detached disagreement paths', 'status': 'PASS', 'detail': 'All four disagreement gradient modes verified'}
+{'id': 'T25', 'test': 'Extreme probabilities and temperatures', 'status': 'PASS', 'detail': 'criterion satisfied'}
+{'id': 'T26', 'test': 'Checkpoint round trip', 'status': 'PASS', 'detail': '0.0'}
+{'id': 'T27', 'test': 'Parameter count', 'status': 'PASS', 'detail': "{'tensor_factors': 4320, 'bilinear_weights': 65536, 'total_trainable': 644969}"}
+{'id': 'T28', 'test': 'Seeded initialization and inference', 'status': 'PASS', 'detail': '0.0'}
+{'id': 'T29', 'test': 'Synthetic learning feasibility', 'status': 'PASS', 'detail': "{'accuracy': 1.0, 'initial_loss': 2.015367031097412, 'final_loss': 0.22090420126914978, 'scope': 'feature-level synthetic overfit'}"}
+{'id': 'T30', 'test': 'Inference independent of labels', 'status': 'PASS', 'detail': '0.0'}
+{
+  "status": "PASS",
+  "passed": 30,
+  "failed": 0,
+  "seed": 42,
+  "torch": "2.10.0+cpu",
+  "python": "3.13.5",
+  "device": "cpu",
+  "seconds": 0.6274104118347168,
+  "limitations": [
+    "Synthetic data only",
+    "T29 trains feature-level modules, not full image encoder",
+    "Membership guard does not verify real patient splits",
+    "No clinical performance or novelty evidence"
+  ]
+}

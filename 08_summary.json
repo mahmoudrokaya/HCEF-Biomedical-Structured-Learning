@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "passed": 30,
+  "failed": 0,
+  "seed": 42,
+  "torch": "2.10.0+cpu",
+  "python": "3.13.5",
+  "device": "cpu",
+  "seconds": 0.6274104118347168,
+  "limitations": [
+    "Synthetic data only",
+    "T29 trains feature-level modules, not full image encoder",
+    "Membership guard does not verify real patient splits",
+    "No clinical performance or novelty evidence"
+  ]
+}
