@@ -1,0 +1,285 @@
+{
+  "format_version": "1.0",
+  "project": {
+    "name": "HCEF-Biomedical-Structured-Learning",
+    "release": "v1.0.0",
+    "title": "Hybrid Contrastive–Ensemble Framework for Biomedical Image Classification",
+    "repository": "https://github.com/mahmoudrokaya/HCEF-Biomedical-Structured-Learning",
+    "zenodo_version_doi": null,
+    "license": "CC-BY-4.0"
+  },
+  "record_type": "Evidence-based environment metadata",
+  "reproducibility_status": {
+    "original_experiment_records_reviewed": true,
+    "full_original_dependency_lock_available": false,
+    "fresh_environment_installation_verified": false,
+    "fresh_full_training_or_inference_verified": false,
+    "missing_values_policy": "null denotes an unrecorded or unconfirmed original environment value; it is not a default or a measured value.",
+    "scope": "The GPU biomedical pilot, full evaluation and final test records are distinguished from earlier mathematical and architecture smoke tests."
+  },
+  "biomedical_gpu_environment": {
+    "applies_to": [
+      "Phase11A biomedical training pilot",
+      "Phase12 full training and validation",
+      "Phase13 held-out checkpoint evaluation"
+    ],
+    "python": {
+      "minimum_required": "3.10",
+      "exact_version_phase11a_phase12_phase13": null,
+      "related_phase10_recorded_version": "3.10.11",
+      "recommendation": "Start with the Python 3.10.11 interpreter recorded in Phase 10 if compatible with the selected wheels, then confirm the actual original GPU interpreter from the original workstation."
+    },
+    "platform": {
+      "operating_system_family": "Windows",
+      "operating_system_family_evidence": "Windows-style experiment paths and Microsoft C compiler AMD64 Python build recorded in Phase 10; final GPU run metadata does not independently record the platform.",
+      "os_edition": null,
+      "os_version": null,
+      "os_build": null,
+      "cpu_model": null,
+      "cpu_logical_cores": null,
+      "system_ram_bytes": null
+    },
+    "hardware": {
+      "accelerator": "NVIDIA GeForce RTX 5070",
+      "device_type": "cuda",
+      "total_cuda_memory_bytes_reported_in_phase11a": 12820480000,
+      "gpu_count": null,
+      "nvidia_driver_version": null,
+      "cuda_toolkit_installed_version": null,
+      "pytorch_cuda_build": "12.8",
+      "cudnn_version": null,
+      "note": "The GPU model is corroborated by Phase 11A, Phase 12 and Phase 13 records. The memory value is PyTorch's recorded device total in the Phase 11A pilot; it is not peak allocated training memory."
+    },
+    "packages": {
+      "torch": {
+        "recorded_version": "2.11.0+cu128",
+        "requirements_constraint": "==2.11.0",
+        "evidence": [
+          "Phase11A environment",
+          "Phase12 config",
+          "Phase13 run"
+        ]
+      },
+      "torchvision": {
+        "recorded_version": "0.26.0+cu128",
+        "requirements_constraint": "==0.26.0",
+        "evidence": [
+          "Phase11A environment",
+          "Phase12 config",
+          "Phase13 run"
+        ]
+      },
+      "numpy": {
+        "recorded_version": "2.2.6",
+        "requirements_constraint": "==2.2.6",
+        "evidence": [
+          "Phase11A environment",
+          "Phase10 architecture specification"
+        ],
+        "note": "The Phase12 and Phase13 run metadata do not record NumPy independently."
+      },
+      "Pillow": {
+        "recorded_version": null,
+        "requirements_constraint": null,
+        "role": "Image handling and leakage remediation"
+      },
+      "scikit-learn": {
+        "recorded_version": null,
+        "requirements_constraint": null,
+        "role": "Performance metrics and ROC analysis"
+      },
+      "pandas": {
+        "recorded_version": null,
+        "requirements_constraint": null,
+        "role": "Revised figure and result processing"
+      },
+      "matplotlib": {
+        "recorded_version": null,
+        "requirements_constraint": null,
+        "role": "Visualization and figure generation"
+      }
+    },
+    "transitive_dependencies": {
+      "original_versions_available": false,
+      "complete_pip_freeze": null,
+      "note": "The direct-dependency manifest is requirements.txt. Transitive versions and unrecorded direct versions must be recovered from the original environment; this JSON is not a pip or conda lockfile."
+    }
+  },
+  "deterministic_execution": {
+    "source": [
+      "Code/11A_Biomedical_Training_Pilot.py: seed_all",
+      "Code/12_Full_Biomedical_Evaluation.py",
+      "Code/13_Final_Biomedical_Evaluation.py"
+    ],
+    "python_random_seeded": true,
+    "numpy_random_seeded": true,
+    "torch_cpu_random_seeded": true,
+    "torch_cuda_random_seeded_if_cuda_available": true,
+    "torch_num_threads": 2,
+    "torch_use_deterministic_algorithms": true,
+    "torch_backends_cudnn_benchmark": false,
+    "torch_backends_cudnn_deterministic": true,
+    "torch_backends_cuda_matmul_allow_tf32": false,
+    "environment_variable_defaults": {
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+    },
+    "training_seeds": [
+      481,
+      482,
+      483,
+      484,
+      485
+    ],
+    "phase12_epoch_seed_expression": "seed * 1000 + epoch",
+    "validation_noise_seed": 90210,
+    "phase13_initial_seed": 481,
+    "inference_model_mode": "eval",
+    "phase13_inference_num_workers": 0,
+    "phase13_inference_shuffle": false,
+    "cross_platform_bitwise_equivalence_guaranteed": false
+  },
+  "execution_modes": {
+    "phase12_full_training": {
+      "requires_cuda": true,
+      "configuration_count": 12,
+      "dataset_count": 3,
+      "training_seed_count": 5,
+      "completed_runs": 180,
+      "epochs_per_run": 50,
+      "batch_size": 64,
+      "protocol_sha256": "9d9b663678c5be0a0a4e66955718a164bf1e5fb7dbc1cfe862563d9d4e3f009e",
+      "status": "VALIDATION_COMPLETE_TEST_LOCKED"
+    },
+    "phase13_final_evaluation": {
+      "recorded_device": "cuda",
+      "cpu_fallback_in_code": true,
+      "training_performed": false,
+      "architecture_changed": false,
+      "phase12_review_archive_sha256": "07aba369d4629d14fefb187ba75136dd82e67d73044999cb7de20b989c72588a",
+      "protocol_sha256": "9d9b663678c5be0a0a4e66955718a164bf1e5fb7dbc1cfe862563d9d4e3f009e",
+      "checkpoint_count": 180
+    },
+    "phase12_synthetic_fixture": {
+      "device": "cpu",
+      "scope": "Isolated synthetic smoke test; not a biomedical training result."
+    }
+  },
+  "earlier_validation_environments": {
+    "phase07b_mathematics_validation": {
+      "scope": "Synthetic mathematics and implementation validation only",
+      "python": "3.13.5",
+      "torch": "2.10.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "passed_checks": 30,
+      "failed_checks": 0,
+      "note": "This CPU environment is separate from the biomedical GPU environment."
+    },
+    "phase10_architecture_smoke_test": {
+      "scope": "biomedical_smoke",
+      "python": "3.10.11",
+      "python_build": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+      "torch": "2.11.0+cu128",
+      "numpy": "2.2.6",
+      "device": "cpu",
+      "seed": 481,
+      "note": "The exact Python version is recorded for Phase 10 only; it is not an independently verified final GPU interpreter version."
+    }
+  },
+  "installation": {
+    "requirements_file": "requirements.txt",
+    "reproducibility_guide": "REPRODUCIBILITY.md",
+    "gpu_wheel_index": "https://download.pytorch.org/whl/cu128",
+    "setup_commands": [
+      "python -m venv .venv",
+      "python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128",
+      "python -m pip install -r requirements.txt",
+      "python -m pip check"
+    ],
+    "activation": {
+      "Windows_PowerShell": ".\\.venv\\Scripts\\Activate.ps1",
+      "Linux_or_macOS_shell": "source .venv/bin/activate"
+    },
+    "note": "Activate the virtual environment before running the pip commands. The CUDA wheel command applies to a compatible Windows/Linux system. Verify torch.__version__, torchvision.__version__, torch.version.cuda and CUDA availability after setup. CPU-only runs require the appropriate alternative PyTorch build."
+  },
+  "environment_completion_commands_on_original_workstation": {
+    "python_version": "python --version",
+    "dependency_lock": "python -m pip freeze",
+    "pytorch_environment": "python -m torch.utils.collect_env",
+    "gpu_and_driver": "nvidia-smi",
+    "system_information": "python -c \"import platform, os; print(platform.platform()); print(platform.processor()); print(os.cpu_count())\"",
+    "cuda_and_cudnn": "python -c \"import torch; print(torch.version.cuda); print(torch.backends.cudnn.version()); print(torch.cuda.get_device_properties(0) if torch.cuda.is_available() else 'CPU')\"",
+    "note": "Capture these on the original workstation using the original experimental Python environment, not the release preparation machine. Protect credentials and private metadata. Record any unavailable details as null."
+  },
+  "provenance": [
+    {
+      "phase": "07B",
+      "source_archive": "Code/Phase07B_Validation_Results.zip",
+      "member": "08_summary.json",
+      "fields": [
+        "python",
+        "torch",
+        "device",
+        "seed",
+        "passed",
+        "failed"
+      ]
+    },
+    {
+      "phase": "10",
+      "path": "outputs/Phase10/20261217T022744_707803Z/02_architecture_specification.json",
+      "fields": [
+        "python",
+        "torch",
+        "numpy",
+        "device",
+        "mode",
+        "seed"
+      ]
+    },
+    {
+      "phase": "11A",
+      "path": "outputs/Phase11A/20261217T143035_594086Z/02_environment.json",
+      "fields": [
+        "torch",
+        "torchvision",
+        "numpy",
+        "cuda",
+        "device",
+        "gpu",
+        "gpu_total_bytes"
+      ]
+    },
+    {
+      "phase": "12",
+      "source_archive": "outputs/Phase12/full_9d9b663678c5/Full_Evaluation_Review.zip",
+      "member": "config.json",
+      "fields": [
+        "torch",
+        "torchvision",
+        "gpu",
+        "plan"
+      ]
+    },
+    {
+      "phase": "13",
+      "source_archive": "outputs/Phase13/final_9d9b663678c5/Final_Biomedical_Review.zip",
+      "member": "run.json",
+      "fields": [
+        "torch",
+        "torchvision",
+        "device",
+        "gpu",
+        "protocol",
+        "phase12_archive_sha256",
+        "training_performed",
+        "architecture_changed"
+      ]
+    }
+  ],
+  "references": {
+    "official_pytorch_installation": "https://pytorch.org/get-started/previous-versions/",
+    "pytorch_reproducibility": "https://pytorch.org/docs/stable/notes/randomness.html",
+    "medmnist_source_dataset": "https://doi.org/10.5281/zenodo.10519652"
+  }
+}

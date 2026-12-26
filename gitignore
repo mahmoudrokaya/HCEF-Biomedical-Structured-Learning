@@ -1,0 +1,164 @@
+# HCEF-Biomedical-Structured-Learning — release v1.0.0
+# GitHub: source, documentation and reviewed lightweight research evidence.
+# Zenodo: versioned large checkpoints, prediction arrays and evidence archives.
+# Do not ignore the entire Code/, outputs/ or Supplementary/ directories.
+# Git ignore rules do not remove previously tracked files.
+
+# ------------------------------------------------------------
+# Python bytecode, testing, build and local tooling caches
+# ------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.eggs/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+.cache/
+
+# ------------------------------------------------------------
+# Local Python environments
+# ------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# ------------------------------------------------------------
+# IDE, editor and operating-system artifacts
+# ------------------------------------------------------------
+.vscode/
+.idea/
+.vs/
+*.suo
+*.user
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ------------------------------------------------------------
+# Credentials and local configuration
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+secrets.yaml
+secrets.yml
+/secrets/
+/private/
+/local_config/
+
+# The documented environment.json and requirements.txt remain trackable.
+
+# ------------------------------------------------------------
+# Original third-party datasets (download from MedMNIST+)
+# ------------------------------------------------------------
+# Retain directory README files and optional empty-directory placeholders.
+/data/pathmnist/*
+!/data/pathmnist/README.md
+!/data/pathmnist/.gitkeep
+
+/data/organamnist/*
+!/data/organamnist/README.md
+!/data/organamnist/.gitkeep
+
+/data/pneumoniamnist/*
+!/data/pneumoniamnist/README.md
+!/data/pneumoniamnist/.gitkeep
+
+# ------------------------------------------------------------
+# Large model weights, checkpoint state and numeric array caches
+# ------------------------------------------------------------
+# Original locked artifacts remain intact on the research workstation
+# and are distributed via the approved version-specific Zenodo deposit.
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.joblib
+*.npz
+*.npy
+
+# ------------------------------------------------------------
+# Large archives and packaging outputs
+# ------------------------------------------------------------
+# Original Phase 12 / Phase 13 review ZIPs must remain byte-identical
+# in the versioned companion deposit. If a reviewed small archive is
+# deliberately tracked in GitHub, approve its inclusion explicitly.
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.tar.bz2
+*.tar.xz
+/Release_Staging*/
+/release_staging*/
+/release_packages/
+
+# ------------------------------------------------------------
+# Temporary and incomplete experiment files
+# ------------------------------------------------------------
+*.tmp
+*.temp
+*.part
+*.partial
+*.download
+*.crdownload
+*.bak
+*.orig
+*.rej
+*.lock.tmp
+/temp/
+/tmp/
+/local_logs/
+/scratch/
+/runs_local/
+**/fixture_*/
+
+# ------------------------------------------------------------
+# Research evidence to PRESERVE
+# ------------------------------------------------------------
+# The following files intentionally have no general ignore rule:
+#   - Code/*.py and Code/Figures_Code/
+#   - data/README.md
+#   - CSV/JSON/TXT/MD evidence, manifests and audit records
+#   - published PNG/PDF/SVG figures and their plotting code
+#   - outputs/ and Supplementary/ reviewed lightweight results
+#   - README.md, LICENSE, CITATION.cff, CHANGELOG.md
+#   - REPRODUCIBILITY.md, DATA_AVAILABILITY.md
+#   - requirements.txt, environment.json, MANIFEST.sha256
+#   - .gitignore, .gitattributes, and .gitkeep
+#
+# Git cannot ignore by file size using .gitignore alone. Review the
+# intended staged files for excessive size, privacy and license concerns
+# before committing. Do not delete source or locked artifacts merely
+# because Git excludes them; preserve and verify them separately.

@@ -1,0 +1,109 @@
+# HCEF-Biomedical-Structured-Learning — release v1.0.0
+#
+# BYTE-PRESERVATION POLICY
+# Original numerical source, corrected dataset manifests, normalization
+# records, frozen evaluation evidence and MANIFEST.sha256 use SHA-256
+# integrity checks. Preserve exact file bytes across Windows, Linux,
+# GitHub and the versioned Zenodo companion archive.
+#
+# Do NOT replace this policy with "* text=auto" or a global eol=lf/crlf
+# rule. Such conversion can invalidate the original raw-byte checksums.
+#
+# Do not normalize, re-save, re-encode or otherwise modify locked
+# artifacts. The source import checks that accept LF-normalized hashes
+# do not replace the separate raw-byte provenance requirements.
+
+# ------------------------------------------------------------
+# Repository-wide preservation
+# ------------------------------------------------------------
+# Disable line-ending conversion, clean/smudge filters and $Id expansion.
+# Reset inherited eol and working-tree-encoding attributes.
+* -text -filter -ident !eol !working-tree-encoding
+
+# This default applies to every path, including:
+#   Code/**/*.py
+#   data/README.md
+#   outputs/**/*.csv, *.json, *.txt
+#   Supplementary/** (all reviewed evidence)
+#   README.md, LICENSE, CITATION.cff, CHANGELOG.md
+#   REPRODUCIBILITY.md, DATA_AVAILABILITY.md
+#   requirements.txt, environment.json, MANIFEST.sha256
+#   .gitignore and .gitattributes
+#
+# Text-like files remain eligible for normal text diffs; they are not
+# marked binary merely because their line endings are preserved.
+
+# ------------------------------------------------------------
+# Binary scientific arrays and trained-model artifacts
+# ------------------------------------------------------------
+# These formats should not receive text diffs or automatic text merging.
+# Most are ignored in Git by .gitignore and distributed through Zenodo.
+*.npz binary
+*.npy binary
+*.pt binary
+*.pth binary
+*.ckpt binary
+*.safetensors binary
+*.onnx binary
+*.h5 binary
+*.hdf5 binary
+*.pkl binary
+*.pickle binary
+*.joblib binary
+
+# ------------------------------------------------------------
+# Original archives and release packages
+# ------------------------------------------------------------
+# Never regenerate a pinned ZIP from its expanded contents.
+*.zip binary
+*.7z binary
+*.rar binary
+*.tar binary
+*.tar.gz binary
+*.tgz binary
+*.tar.bz2 binary
+*.tar.xz binary
+*.gz binary
+
+# ------------------------------------------------------------
+# Binary figures, publication documents and media
+# ------------------------------------------------------------
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.bmp binary
+*.tif binary
+*.tiff binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.doc binary
+*.docx binary
+*.xls binary
+*.xlsx binary
+*.ppt binary
+*.pptx binary
+*.mp4 binary
+
+# SVG, Python, Markdown, CSV, JSON, YAML and TXT retain the repository
+# byte-preserving default, with normal Git diff handling where possible.
+
+# ------------------------------------------------------------
+# Release verification
+# ------------------------------------------------------------
+# Add this .gitattributes file before staging the original artifacts.
+# Confirm with:
+#   git check-attr text filter ident eol working-tree-encoding -- Code/12_Full_Biomedical_Evaluation.py
+# Then verify SHA-256 against the original manifests after a clean clone:
+#   sha256sum -c MANIFEST.sha256
+#
+# This configuration deliberately does not enable Git LFS. Large original
+# datasets, checkpoints, predictions and review ZIPs are maintained through
+# their approved source or Zenodo archive. Adding LFS filters later changes
+# repository representation and requires a separate, reviewed integrity plan.
+#
+# No final release-integrity assertion is made until all actual GitHub and
+# Zenodo files have been verified. Local overriding Git attributes, manual
+# file edits, changes made by web editors and downstream re-encoding can
+# still invalidate file hashes.
